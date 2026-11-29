@@ -46,7 +46,7 @@ alias du="du -sh"
 alias df="df -h"
 
 # Busybox diff doesn't support --color
-if [[ "$(basename "$(realpath "$(which diff)")")" != busybox ]]; then
+if [[ "$(basename "$(realpath "$(command -v diff)")")" != busybox ]]; then
     alias diff="diff --color=auto"
 fi
 # While busybox grep silently ignores it

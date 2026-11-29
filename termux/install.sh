@@ -8,6 +8,12 @@ fi
 cd "$(dirname "$0")"
 
 ### Installation
+pkgs="eza htop fastfetch miniserve xxd bat gitoxide wget file 7zip netcat-openbsd"
+if ! pkg show $pkgs 2>/dev/null >/dev/null; then
+    yes '
+' | pkg in $pkgs
+fi
+
 alias install="install -m600"
 
 install ../common/bashrc ~/.bashrc
@@ -43,9 +49,3 @@ ln -sf dark.properties ~/.termux/colors.properties
 ln -sf $PREFIX/etc/motd.sh ~/.termux/motd.sh
 
 termux-reload-settings &
-
-pkgs="eza htop fastfetch miniserve xxd bat gitoxide wget file 7zip netcat-openbsd"
-if ! pkg show $pkgs 2>/dev/null >/dev/null; then
-    yes '
-' | pkg in $pkgs
-fi
