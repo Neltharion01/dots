@@ -10,6 +10,6 @@ rm -rf drakohost-dots.zip dots-master
     END
 }
 
-for h in kor mrz ult; do
+for h in kor mrz ult icw; do
     deploy $h
 done
